@@ -3,11 +3,20 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { AuthShell } from '@/components/auth/AuthShell'
-import { useAuth } from '@/components/providers/AuthProvider'
-import { getSiteUrl } from '@/lib/supabase/env'
+import { AuthShell } from '@/features/auth/components/AuthShell'
+import { useAuth } from '@/features/auth/providers/AuthContext'
+import { AuthSessionProvider } from '@/features/auth/providers/AuthSessionProvider'
+import { getSiteUrl } from '@/infrastructure/supabase/env'
 
 export default function ResetPasswordPage() {
+  return (
+    <AuthSessionProvider>
+      <ResetPasswordContent />
+    </AuthSessionProvider>
+  )
+}
+
+function ResetPasswordContent() {
   const router = useRouter()
   const { client, isConfigured, user } = useAuth()
   const [email, setEmail] = useState(user?.email ?? '')
@@ -111,38 +120,56 @@ export default function ResetPasswordPage() {
 
       {canUpdatePassword ? (
         <form className="space-y-4" onSubmit={handleUpdatePassword}>
-          <input
-            type="password"
-            value={password}
-            onChange={event => setPassword(event.target.value)}
-            className="input-base"
-            placeholder="New password (at least 12 characters)"
-            minLength={12}
-            required
-          />
-          <input
-            type="password"
-            value={confirmPassword}
-            onChange={event => setConfirmPassword(event.target.value)}
-            className="input-base"
-            placeholder="Confirm new password"
-            minLength={12}
-            required
-          />
+          <div>
+            <label htmlFor="reset-new-password" className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-ghost">
+              New password
+            </label>
+            <input
+              id="reset-new-password"
+              type="password"
+              value={password}
+              onChange={event => setPassword(event.target.value)}
+              className="input-base"
+              placeholder="New password (at least 12 characters)"
+              minLength={12}
+              required
+            />
+          </div>
+          <div>
+            <label htmlFor="reset-confirm-password" className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-ghost">
+              Confirm new password
+            </label>
+            <input
+              id="reset-confirm-password"
+              type="password"
+              value={confirmPassword}
+              onChange={event => setConfirmPassword(event.target.value)}
+              className="input-base"
+              placeholder="Confirm new password"
+              minLength={12}
+              required
+            />
+          </div>
           <button type="submit" className="btn-primary w-full justify-center py-3" disabled={submitting || !isConfigured}>
             {submitting ? 'Updating...' : 'Update password'}
           </button>
         </form>
       ) : (
         <form className="space-y-4" onSubmit={handleRequestReset}>
-          <input
-            type="email"
-            value={email}
-            onChange={event => setEmail(event.target.value)}
-            className="input-base"
-            placeholder="you@example.com"
-            required
-          />
+          <div>
+            <label htmlFor="reset-email" className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-ghost">
+              Email
+            </label>
+            <input
+              id="reset-email"
+              type="email"
+              value={email}
+              onChange={event => setEmail(event.target.value)}
+              className="input-base"
+              placeholder="you@example.com"
+              required
+            />
+          </div>
           <button type="submit" className="btn-primary w-full justify-center py-3" disabled={submitting || !isConfigured}>
             {submitting ? 'Sending...' : 'Send reset link'}
           </button>

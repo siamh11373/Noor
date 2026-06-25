@@ -1,0 +1,133 @@
+[
+  {
+    "path": "/",
+    "file": "01-landing-mobile-after.png",
+    "width": 390,
+    "height": 844,
+    "metrics": {
+      "path": "/",
+      "viewport": 390,
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "nextDevPortalCount": 1,
+      "primaryNav": null,
+      "offenders": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "absolute left-1/2 top-0 h-[420px] w-[700px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(184,144,74,0.1",
+          "right": 545,
+          "left": -155,
+          "width": 700,
+          "text": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "absolute bottom-0 left-1/2 h-[240px] w-[500px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(122,148,129",
+          "right": 445,
+          "left": -55,
+          "width": 500,
+          "text": ""
+        }
+      ]
+    }
+  },
+  {
+    "path": "/signup",
+    "file": "02-signup-mobile-after.png",
+    "width": 390,
+    "height": 844,
+    "metrics": {
+      "path": "/signup",
+      "viewport": 390,
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "nextDevPortalCount": 1,
+      "primaryNav": null,
+      "offenders": []
+    }
+  },
+  {
+    "path": "/account",
+    "file": "03-account-mobile-after.png",
+    "width": 390,
+    "height": 844,
+    "metrics": {
+      "path": "/account",
+      "viewport": 390,
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "nextDevPortalCount": 1,
+      "primaryNav": {
+        "top": 771,
+        "bottom": 844,
+        "height": 74
+      },
+      "offenders": []
+    }
+  },
+  {
+    "path": "/tasks",
+    "file": "04-tasks-desktop-after.png",
+    "width": 1440,
+    "height": 1000,
+    "metrics": {
+      "path": "/tasks",
+      "viewport": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "nextDevPortalCount": 1,
+      "primaryNav": {
+        "top": 0,
+        "bottom": 0,
+        "height": 0
+      },
+      "offenders": []
+    }
+  },
+  {
+    "path": "/faith",
+    "file": "05-faith-desktop-after.png",
+    "width": 1440,
+    "height": 1000,
+    "metrics": {
+      "path": "/faith",
+      "viewport": 1440,
+      "clientWidth": 1435,
+      "scrollWidth": 1435,
+      "bodyScrollWidth": 1435,
+      "nextDevPortalCount": 1,
+      "primaryNav": {
+        "top": 0,
+        "bottom": 0,
+        "height": 0
+      },
+      "offenders": []
+    }
+  },
+  {
+    "path": "/fitness",
+    "file": "06-fitness-desktop-after.png",
+    "width": 1440,
+    "height": 1000,
+    "metrics": {
+      "path": "/fitness",
+      "viewport": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "nextDevPortalCount": 1,
+      "primaryNav": {
+        "top": 0,
+        "bottom": 0,
+        "height": 0
+      },
+      "offenders": []
+    }
+  }
+]

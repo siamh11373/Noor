@@ -1,6 +1,9 @@
 /** @type {import('next').NextConfig} */
+const { validateProductionEnv } = require('./scripts/validate-production-env.cjs')
 
 const isDev = process.env.NODE_ENV === 'development'
+
+validateProductionEnv()
 
 const sharedSecurityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -27,6 +30,7 @@ const productionCsp = [
 const nextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  devIndicators: false,
   async headers() {
     if (isDev) {
       return [{ source: '/:path*', headers: sharedSecurityHeaders }]
