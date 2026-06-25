@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation'
-import { LandingPage } from '@/components/public/LandingPage'
-import { createSupabaseServerClient } from '@/lib/supabase/server'
+import { LandingPage } from '@/features/marketing/components/LandingPage'
+import { createSupabaseServerClient } from '@/infrastructure/supabase/server'
 
 export default async function RootPage() {
   const supabase = await createSupabaseServerClient()
@@ -18,14 +18,18 @@ export default async function RootPage() {
   }
 
   if (!user.email_confirmed_at) {
-    redirect(`/verify-email?email=${encodeURIComponent(user.email ?? '')}`)
+    redirect('/verify-email')
   }
 
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from('user_state')
     .select('state')
     .eq('user_id', user.id)
     .maybeSingle()
+
+  if (error) {
+    redirect('/faith')
+  }
 
   const onboardingComplete = Boolean((data?.state as { settings?: { onboardingComplete?: boolean } } | null)?.settings?.onboardingComplete)
 

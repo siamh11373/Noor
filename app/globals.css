@@ -63,10 +63,10 @@
 
     /* Ink — 5-level text hierarchy */
     --ink-primary:   28 30 34;
-    --ink-secondary: 107 114 128;
+    --ink-secondary: 88 94 108;
     --ink-muted:     88  94 108;
-    --ink-faint:     108 114 128;
-    --ink-ghost:     128 134 148;
+    --ink-faint:     98 104 118;
+    --ink-ghost:     104 112 126;
 
     /* Semantic states */
     --success-fill:   238 241 236;
@@ -145,10 +145,10 @@
     --surface-muted: 33 41 48;
 
     --ink-primary:   236 240 243;
-    --ink-secondary: 194 202 208;
-    --ink-muted:     175 183 192;
-    --ink-faint:     148 157 167;
-    --ink-ghost:     122 132 142;
+    --ink-secondary: 202 210 216;
+    --ink-muted:     190 198 206;
+    --ink-faint:     172 181 190;
+    --ink-ghost:     156 166 176;
 
     --success-fill:   22 36 28;
     --success-text:   172 212 182;
@@ -225,10 +225,10 @@
     --surface-muted: 245 228 236;
 
     --ink-primary:   46 36 48;
-    --ink-secondary: 117 101 117;
-    --ink-muted:     129 111 127;
-    --ink-faint:     148 129 145;
-    --ink-ghost:     165 145 160;
+    --ink-secondary: 98 82 98;
+    --ink-muted:     104 88 104;
+    --ink-faint:     118 100 116;
+    --ink-ghost:     128 110 126;
 
     --success-fill:   244 247 241;
     --success-text:   84 101 76;
@@ -391,7 +391,7 @@
   /* Input base */
   .input-base {
     @apply w-full bg-surface-raised border border-surface-border rounded-lg
-           px-3 py-2 text-sm text-ink-primary placeholder:text-ink-ghost
+           px-3 py-2 text-sm text-ink-primary placeholder:text-ink-faint
            outline-none transition-colors
            focus:border-brand-400 focus:ring-1 focus:ring-brand-400/20;
   }
@@ -877,14 +877,14 @@
     color: rgba(255, 255, 255, 0.92);
   }
   .auth-dark-inputs .input-base::placeholder {
-    color: rgba(255, 255, 255, 0.3);
+    color: rgba(255, 255, 255, 0.62);
   }
   .auth-dark-inputs .input-base:focus {
     border-color: rgb(184, 144, 74);
     box-shadow: 0 0 0 1px rgba(184, 144, 74, 0.2);
   }
   .auth-dark-inputs label {
-    color: rgba(255, 255, 255, 0.45) !important;
+    color: rgba(255, 255, 255, 0.68) !important;
   }
   .auth-dark-inputs .btn-primary {
     @apply rounded-[10px] bg-[rgb(184,144,74)] border-[rgb(184,144,74)] hover:bg-[rgb(212,165,116)]
@@ -895,7 +895,7 @@
   /* ink-secondary here is for muted labels; pairing it with light bg-brand-50 (light theme) made success alerts unreadable on the auth card */
   .auth-dark-inputs .text-ink-secondary,
   .auth-dark-inputs .text-ink-ghost {
-    color: rgba(255, 255, 255, 0.45);
+    color: rgba(255, 255, 255, 0.68);
   }
   .auth-dark-inputs .text-ink-primary {
     color: rgba(255, 255, 255, 0.9);
@@ -924,7 +924,7 @@
       0 1px 2px rgba(0, 0, 0, 0.06);
   }
   .auth-dark-inputs .btn-secondary:disabled {
-    opacity: 0.35;
+    opacity: 0.58;
   }
   .auth-dark-inputs .border-fitness\/20 {
     border-color: rgba(200, 135, 96, 0.2);

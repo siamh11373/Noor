@@ -1,10 +1,13 @@
 import { Suspense } from 'react'
-import { AuthPage } from '@/components/auth/AuthPage'
+import { AuthPage } from '@/features/auth/components/AuthPage'
+import { AuthSessionProvider } from '@/features/auth/providers/AuthSessionProvider'
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={null}>
-      <AuthPage mode="login" />
-    </Suspense>
+    <AuthSessionProvider>
+      <Suspense fallback={null}>
+        <AuthPage mode="login" />
+      </Suspense>
+    </AuthSessionProvider>
   )
 }

@@ -1,8 +1,7 @@
 import type { Metadata } from 'next'
 import { Fraunces, Manrope } from 'next/font/google'
-import { AuthProvider } from '@/components/providers/AuthProvider'
-import { createSupabaseServerClient } from '@/lib/supabase/server'
-import { getThemeBootstrapScript, getThemeColorScheme, resolveTheme, type Theme } from '@/lib/theme'
+import { createSupabaseServerClient } from '@/infrastructure/supabase/server'
+import { getThemeBootstrapScript, getThemeColorScheme, resolveTheme, type Theme } from '@/features/theme/lib/theme'
 import './globals.css'
 
 const fraunces = Fraunces({
@@ -68,7 +67,7 @@ export default async function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: getThemeBootstrapScript(initialTheme) }} />
       </head>
       <body className={`${fraunces.variable} ${manrope.variable} bg-surface-bg text-ink-primary`}>
-        <AuthProvider>{children}</AuthProvider>
+        {children}
       </body>
     </html>
   )

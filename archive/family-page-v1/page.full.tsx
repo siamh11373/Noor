@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { useWeeklyScore } from '@/hooks/useWeeklyScore'
-import { useSalahStore } from '@/lib/store'
-import { useAuth } from '@/components/providers/AuthProvider'
+import { useWeeklyScore } from '@/shared/hooks/useWeeklyScore'
+import { useSalahStore } from '@/store'
+import { useAuth } from '@/features/auth/providers/AuthProvider'
 import {
   DashboardPanel,
   DashboardShellGrid,
@@ -12,9 +12,9 @@ import {
   MetricGrid,
   PageHero,
   ProgressBar,
-} from '@/components/ui'
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { cn } from '@/lib/utils'
+} from '@/shared/ui'
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/shared/ui/dialog'
+import { cn } from '@/shared/utils'
 import {
   EMPTY_PILLAR_SCORES,
   LEADERBOARD_COLUMNS,
@@ -23,7 +23,7 @@ import {
   initials,
   rankCircleLeaderboardEntries,
   formatTrendDelta,
-} from '@/components/circles/CircleLeaderboardKit'
+} from '@/features/circles/components/CircleLeaderboardKit'
 
 // ─── SAVINGS TRACKER ──────────────────────────────────────────────────────────
 

@@ -51,14 +51,24 @@ async function getOnboardingComplete(request: NextRequest) {
       response,
       user,
       onboardingComplete: false,
+      onboardingReadError: false,
     }
   }
 
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from('user_state')
     .select('state')
     .eq('user_id', user.id)
     .maybeSingle()
+
+  if (error) {
+    return {
+      response,
+      user,
+      onboardingComplete: false,
+      onboardingReadError: true,
+    }
+  }
 
   const state = data?.state as { settings?: { onboardingComplete?: boolean } } | null
 
@@ -66,6 +76,7 @@ async function getOnboardingComplete(request: NextRequest) {
     response,
     user,
     onboardingComplete: Boolean(state?.settings?.onboardingComplete),
+    onboardingReadError: false,
   }
 }
 
@@ -118,7 +129,7 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next()
   }
 
-  const { response, user, onboardingComplete } = await getOnboardingComplete(request)
+  const { response, user, onboardingComplete, onboardingReadError } = await getOnboardingComplete(request)
   const verified = Boolean(user?.email_confirmed_at)
 
   if (!user) {
@@ -154,11 +165,11 @@ export async function middleware(request: NextRequest) {
   if (pathname === '/') {
     return copySupabaseCookies(
       response,
-      NextResponse.redirect(new URL(onboardingComplete ? '/faith' : '/onboarding', request.url))
+      NextResponse.redirect(new URL(onboardingComplete || onboardingReadError ? '/faith' : '/onboarding', request.url))
     )
   }
 
-  if (!onboardingComplete) {
+  if (!onboardingComplete && !onboardingReadError) {
     if (privateRoute || authRoute) {
       return copySupabaseCookies(response, NextResponse.redirect(new URL('/onboarding', request.url)))
     }
@@ -166,7 +177,7 @@ export async function middleware(request: NextRequest) {
     return response
   }
 
-  if (onboardingRoute || pathname === '/login' || pathname === '/signup' || pathname === '/verify-email') {
+  if ((onboardingComplete || onboardingReadError) && (onboardingRoute || pathname === '/login' || pathname === '/signup' || pathname === '/verify-email')) {
     return copySupabaseCookies(response, NextResponse.redirect(new URL('/faith', request.url)))
   }
 

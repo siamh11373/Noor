@@ -1,9 +1,9 @@
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
-import type { Database } from '@/lib/supabase/database'
-import { getSupabaseEnv } from '@/lib/supabase/env'
-import { isSafeRedirect } from '@/lib/utils'
+import type { Database } from '@/infrastructure/supabase/database'
+import { getSupabaseEnv } from '@/infrastructure/supabase/env'
+import { isSafeRedirect } from '@/shared/utils'
 
 export async function GET(request: Request) {
   const env = getSupabaseEnv()

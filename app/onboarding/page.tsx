@@ -1,5 +1,10 @@
-import { OnboardingFlow } from '@/components/onboarding/OnboardingFlow'
+import { OnboardingFlow } from '@/features/onboarding/components/OnboardingFlow'
+import { AuthProvider } from '@/features/auth/providers/AuthProvider'
 
 export default function OnboardingPage() {
-  return <OnboardingFlow />
+  return (
+    <AuthProvider>
+      <OnboardingFlow />
+    </AuthProvider>
+  )
 }
