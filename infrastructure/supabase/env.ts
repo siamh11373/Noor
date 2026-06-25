@@ -29,6 +29,23 @@ function isValidHttpUrl(value: string): boolean {
   }
 }
 
+function toHttpOrigin(value: string | null): string | null {
+  if (!value) {
+    return null
+  }
+
+  try {
+    const url = new URL(value)
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+      return null
+    }
+
+    return url.origin
+  } catch {
+    return null
+  }
+}
+
 export function getSupabaseEnv() {
   const url = read(process.env.NEXT_PUBLIC_SUPABASE_URL)
   const anonKey = read(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)
@@ -61,34 +78,29 @@ function isLoopbackOrigin(origin: string): boolean {
 /**
  * Canonical site origin for auth redirects (email links, password reset, etc.).
  * - NEXT_PUBLIC_SITE_URL when set to a real public URL (custom domain or Vercel URL).
- * - If that env is mistakenly still `http://localhost:3000` on a Vercel deployment, prefer
- *   `window.location.origin` so Supabase `redirect_to` is not stuck on localhost.
+ * - In the browser, prefer the actual current public origin so OAuth redirects do not cross
+ *   between equivalent domains like `letnoorin.com` and `www.letnoorin.com`.
  * - Without explicit URL: browser uses non-loopback origin when possible; server uses VERCEL_URL.
  */
 export function getSiteUrl() {
   const explicit = read(process.env.NEXT_PUBLIC_SITE_URL)
+  const explicitOrigin = toHttpOrigin(explicit)
   const clientOrigin =
     typeof window !== 'undefined' && window.location?.origin ? window.location.origin : null
-
-  const explicitOk = explicit && isValidHttpUrl(explicit)
-  const clientOk = clientOrigin && isValidHttpUrl(clientOrigin) && !isLoopbackOrigin(clientOrigin)
-
-  // Vercel (or any public host) + env still pointing at localhost → do not send users to localhost
-  if (explicitOk && clientOk && isLoopbackOrigin(explicit)) {
-    return clientOrigin
-  }
-
-  if (explicitOk) {
-    return explicit
-  }
+  const clientOriginOk = toHttpOrigin(clientOrigin)
+  const clientOk = clientOriginOk && !isLoopbackOrigin(clientOriginOk)
 
   if (clientOk) {
-    return clientOrigin
+    return clientOriginOk
+  }
+
+  if (explicitOrigin) {
+    return explicitOrigin
   }
 
   const vercelUrl = read(process.env.VERCEL_URL)
   if (vercelUrl) {
-    return vercelUrl.startsWith('http') ? vercelUrl : `https://${vercelUrl}`
+    return toHttpOrigin(vercelUrl.startsWith('http') ? vercelUrl : `https://${vercelUrl}`) ?? DEFAULT_LOCAL_SITE_URL
   }
 
   return DEFAULT_LOCAL_SITE_URL
